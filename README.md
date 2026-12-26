@@ -55,7 +55,7 @@ Data lives in Supabase. Setup steps, in Indonesian, are in [SETUP-NEWS.md](SETUP
 - **Colours** (`src/app/globals.css`): the logo's navy — ink `#121A3F` for the hero, page headers and visuals, `#2D3B7E` as the brand colour — on a light paper `#F7F8FC`.
   In the visuals, cyan and amber stand for opposite spins, faces or edges.
 - **Type**: Montserrat (headings, to match the logo) and IBM Plex Sans (body), self-hosted via `@fontsource`, so no external font requests.
-- **Pixel edge** (`public/pixel-edge.svg`, class `.pixel-edge`): dark sections break up into squares, as the C does in the logo.
+- **Pixels** (`public/pixels.svg`): the squares that break away from the C in the logo, used once, at the right of each page header.
 - Accessible: skip link, visible focus rings, keyboard-rotatable 3D model, labelled sliders, `prefers-reduced-motion` respected.
 
 ## Interactive components

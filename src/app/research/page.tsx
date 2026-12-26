@@ -35,7 +35,7 @@ export default async function ResearchPage() {
         </nav>
       </PageHeader>
 
-      <section className="pt-8 pb-16 md:pt-10 md:pb-24">
+      <section className="py-16 md:py-20">
         <div className="wrap">
           <h2 className="text-[1.9rem] md:text-[2.2rem]">Elements on our desks</h2>
           <p className="measure mt-3 text-muted">

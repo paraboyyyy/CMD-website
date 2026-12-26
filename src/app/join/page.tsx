@@ -29,7 +29,7 @@ export default async function JoinPage() {
         intro="We welcome students from physics, chemistry, materials science and computer science. No prior simulation experience is required for master's projects; curiosity is."
       />
 
-      <section className="pt-8 pb-16 md:pt-10 md:pb-20">
+      <section className="py-16 md:py-20">
         <div className="wrap">
           <h2 className="text-[1.9rem] md:text-[2.2rem]">Open positions</h2>
           {positions.length === 0 ? (

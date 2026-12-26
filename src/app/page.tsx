@@ -85,10 +85,9 @@ export default async function Home() {
           />
         </div>
       </section>
-      <div aria-hidden className="pixel-edge text-ink" />
 
       {/* ── Statement ────────────────────────────────────── */}
-      <section className="pt-12 pb-20 md:pt-16 md:pb-28">
+      <section className="py-20 md:py-28">
         <div className="wrap">
           <p className="max-w-[56rem] font-display text-[1.5rem] leading-[1.4] font-medium tracking-[-0.015em] md:text-[2.05rem]">
             Every material property, from the colour of a semiconductor to the speed of a battery, is decided by how
@@ -228,8 +227,7 @@ export default async function Home() {
 
       {/* ── Join ─────────────────────────────────────────── */}
       <section className="on-dark bg-ink-3 text-frost">
-        <div aria-hidden className="pixel-edge text-paper [mask-position:-420px_0]" />
-        <div className="wrap grid items-end gap-10 pt-12 pb-20 md:grid-cols-[1fr_auto] md:pt-16 md:pb-28">
+        <div className="wrap grid items-end gap-10 py-20 md:grid-cols-[1fr_auto] md:py-24">
           <div>
             <h2 className="max-w-[44rem] text-[2rem] md:text-[2.8rem]">
               We are looking for students and collaborators

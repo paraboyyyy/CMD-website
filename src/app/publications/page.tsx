@@ -27,7 +27,7 @@ export default async function PublicationsPage({
           .
         </p>
       </PageHeader>
-      <section className="pt-4 pb-16 md:pt-6">
+      <section className="py-12 md:py-16">
         <div className="wrap">
           <PublicationList publications={publications} themes={themes} initialTheme={theme} />
         </div>

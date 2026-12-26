@@ -22,7 +22,7 @@ export default async function NewsPage() {
   return (
     <>
       <PageHeader title="News" intro="Papers, people, awards and events from the group." />
-      <section className="pt-6 pb-16 md:pt-8 md:pb-24">
+      <section className="py-14 md:py-20">
         <div className="wrap">
           {news.length === 0 ? (
             <p className="text-muted">No news yet. Check back soon.</p>

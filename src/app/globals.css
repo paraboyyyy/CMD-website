@@ -153,13 +153,6 @@
     background: rgb(255 255 255 / 0.08);
   }
 
-  /* Navy breaking up into squares, as in the logo. Sits under a dark section; colour comes from text-*. */
-  .pixel-edge {
-    height: 80px;
-    background: currentColor;
-    mask: url("/pixel-edge.svg") repeat-x center top;
-  }
-
   /* Range input styled for the lab */
   .range {
     -webkit-appearance: none;
