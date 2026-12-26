@@ -7,7 +7,7 @@ import { excerpt, getPublishedNews } from "@/lib/news";
 
 export const metadata: Metadata = {
   title: "News",
-  description: "News, papers, awards and events from the Computational Materials Design group.",
+  description: "News, papers, awards and events from the Computational Material Design group.",
 };
 
 // Re-read published news at most every 5 minutes; approving a post refreshes the page straight away.

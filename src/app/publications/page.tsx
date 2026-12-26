@@ -7,7 +7,7 @@ import { site } from "@/data/site";
 
 export const metadata: Metadata = {
   title: "Publications",
-  description: "Peer-reviewed publications from the Computational Materials Design group.",
+  description: "Peer-reviewed publications from the Computational Material Design group.",
 };
 
 export default async function PublicationsPage({

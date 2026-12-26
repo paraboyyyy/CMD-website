@@ -5,7 +5,7 @@
 
 export const site = {
   shortName: "CMD",
-  name: "Computational Materials Design",
+  name: "Computational Material Design",
   tagline: "for Advanced Functional Materials",
   description:
     "We use first-principles simulation and machine learning to understand and design functional materials for spintronics, quantum technologies, sensing and energy.",

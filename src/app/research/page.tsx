@@ -7,7 +7,7 @@ import { getThemes } from "@/lib/content";
 
 export const metadata: Metadata = {
   title: "Research",
-  description: "Research themes of the Computational Materials Design group: spin–orbit physics, topological and magnetic materials, functional materials and sensors, and machine learning for energy materials.",
+  description: "Research themes of the Computational Material Design group: spin–orbit physics, topological and magnetic materials, functional materials and sensors, and machine learning for energy materials.",
 };
 
 // Themes are edited by admins; re-read at most every 5 minutes, and straight away after an edit.

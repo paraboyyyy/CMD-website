@@ -7,7 +7,7 @@ import { getAlumni, getPeople } from "@/lib/content";
 
 export const metadata: Metadata = {
   title: "People",
-  description: "Members and alumni of the Computational Materials Design group.",
+  description: "Members and alumni of the Computational Material Design group.",
 };
 
 const ORDER: Person["group"][] = ["postdoc", "phd", "master", "undergrad"];
