@@ -25,7 +25,7 @@ export default async function LoginPage({ searchParams }: { searchParams: Promis
   return (
     <>
       <PageHeader title="Member login" intro="Group members log in here to write news for the website." />
-      <section className="py-12 md:py-16">
+      <section className="pt-4 pb-20 md:pt-6">
         <div className="wrap">
           <div className="max-w-xl">
             {supabaseConfigured ? (

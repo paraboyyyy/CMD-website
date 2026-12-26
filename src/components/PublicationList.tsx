@@ -90,7 +90,7 @@ export function PublicationList({
             type="button"
             aria-pressed={theme === t.id}
             onClick={() => setTheme(t.id)}
-            className={`rounded-full border px-3.5 py-1.5 text-[0.88rem] transition-colors ${
+            className={`rounded-[5px] border px-3.5 py-1.5 text-[0.88rem] transition-colors ${
               theme === t.id ? "border-ink bg-ink text-frost" : "border-line hover:border-ink"
             }`}
           >
@@ -124,14 +124,17 @@ export function PublicationList({
         <div className="mt-4">
           {byYear.map(([year, items]) => (
             <section key={year} className="grid gap-4 border-t border-line py-8 md:grid-cols-[120px_1fr]">
-              <h2 className="font-display text-[2rem] leading-none text-muted">{year}</h2>
-              <ol className="space-y-8">
+              <h2 className="self-start text-[1.8rem] leading-none text-ink-3 md:sticky md:top-24">{year}</h2>
+              <ol className="space-y-7">
                 {items.map((p) => (
                   <li key={p.id}>
                     <article>
-                      <h3 className="font-display text-[1.3rem] leading-snug">
+                      <h3 className="max-w-[52rem] font-sans text-[1.12rem] leading-snug font-medium tracking-normal">
                         {p.highlight && (
-                          <span title="Selected paper" className="mr-2 inline-block h-2.5 w-2.5 -translate-y-0.5 rounded-full bg-conduction align-middle" />
+                          <span
+                            title="Selected paper"
+                            className="mr-2 inline-block h-2.5 w-2.5 -translate-y-0.5 bg-conduction-lt align-middle"
+                          />
                         )}
                         {p.title}
                       </h3>
@@ -139,8 +142,7 @@ export function PublicationList({
                       <p className="text-[0.95rem] text-muted">
                         <em>{p.venue}</em>, {p.year}
                       </p>
-                      <p className="mt-2 w-fit rounded-full bg-paper-2 px-2.5 py-0.5 text-[0.8rem] text-muted">{themeName[p.theme]}</p>
-                      <div className="mt-3 flex flex-wrap gap-x-5 gap-y-2 text-[0.9rem]">
+                      <div className="mt-2 flex flex-wrap gap-x-5 gap-y-2 text-[0.9rem]">
                         {p.doi && (
                           <a className="link" href={`https://doi.org/${p.doi}`} target="_blank" rel="noreferrer">
                             View article
@@ -162,6 +164,7 @@ export function PublicationList({
                         >
                           {openBib === p.id ? "Hide BibTeX" : "Show BibTeX"}
                         </button>
+                        {themeName[p.theme] && <span className="text-muted">{themeName[p.theme]}</span>}
                       </div>
                       {openBib === p.id && (
                         <pre className="mt-3 overflow-x-auto rounded-lg bg-ink p-4 font-mono text-[0.8rem] leading-relaxed text-frost">

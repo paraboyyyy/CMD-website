@@ -1,10 +1,10 @@
 /* eslint-disable @next/next/no-img-element */
 
 const TONES = [
-  ["#142230", "#e4ecf2"],
-  ["#1f7f96", "#f2f4f6"],
-  ["#27405a", "#f0b254"],
-  ["#e7ebef", "#142230"],
+  ["#121a3f", "#e8ebf8"],
+  ["#2d3b7e", "#e8ebf8"],
+  ["#2d3b7e", "#f0b254"],
+  ["#d9def2", "#2d3b7e"],
 ];
 
 function initials(name: string) {
@@ -27,7 +27,7 @@ export function Avatar({ name, photo, size = 72 }: { name: string; photo?: strin
   return (
     <span
       aria-hidden
-      className="inline-flex shrink-0 items-center justify-center rounded-full font-display"
+      className="inline-flex shrink-0 items-center justify-center rounded-full font-display font-semibold"
       style={{ width: size, height: size, background: bg, color: fg, fontSize: size * 0.36 }}
     >
       {initials(name)}

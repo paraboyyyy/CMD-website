@@ -27,7 +27,7 @@ export default async function PeoplePage() {
       />
 
       {/* Leads get room for a bio */}
-      <section className="py-16 md:py-20">
+      <section className="pt-8 pb-16 md:pt-10 md:pb-20">
         <div className="wrap">
           <h2 className="sr-only">{groupLabels.lead}</h2>
           <ul className="grid gap-14 lg:grid-cols-2 lg:gap-16">

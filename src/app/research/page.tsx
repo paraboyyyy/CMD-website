@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { PageHeader } from "@/components/PageHeader";
+import { ThemeVisual } from "@/components/ThemeVisual";
 import { PeriodicTable } from "@/components/PeriodicTable";
 import { tools } from "@/data/research";
 import { getThemes } from "@/lib/content";
@@ -34,7 +35,7 @@ export default async function ResearchPage() {
         </nav>
       </PageHeader>
 
-      <section className="py-16 md:py-20">
+      <section className="pt-8 pb-16 md:pt-10 md:pb-24">
         <div className="wrap">
           <h2 className="text-[1.9rem] md:text-[2.2rem]">Elements on our desks</h2>
           <p className="measure mt-3 text-muted">
@@ -47,10 +48,11 @@ export default async function ResearchPage() {
       </section>
 
       {themes.map((t, i) => (
-        <section key={t.id} id={t.id} className={`scroll-mt-20 py-16 md:py-24 ${i % 2 === 0 ? "bg-paper-2" : ""}`}>
+        <section key={t.id} id={t.id} className={`scroll-mt-16 py-16 md:py-24 ${i % 2 === 0 ? "bg-paper-2" : ""}`}>
           <div className="wrap grid gap-10 lg:grid-cols-[1fr_1.35fr] lg:gap-16">
-            <div className="lg:sticky lg:top-28 lg:self-start">
-              <h2 className="text-[2rem] md:text-[2.5rem]">{t.title}</h2>
+            <div className="lg:sticky lg:top-24 lg:self-start">
+              <ThemeVisual id={t.id} className="mb-8 aspect-[4/3] rounded-[6px]" />
+              <h2 className="text-[1.8rem] md:text-[2.1rem]">{t.title}</h2>
               <p className="mt-4 text-[1.1rem] text-muted">{t.summary}</p>
             </div>
             <div>
@@ -71,7 +73,7 @@ export default async function ResearchPage() {
               <h3 className="mt-10 font-sans text-[1rem] font-semibold">Methods</h3>
               <ul className="mt-3 flex flex-wrap gap-2">
                 {t.methods.map((m) => (
-                  <li key={m} className={`rounded-full px-3 py-1 text-[0.9rem] ${i % 2 === 0 ? "bg-white" : "bg-paper-2"}`}>
+                  <li key={m} className={`rounded-[4px] px-3 py-1 text-[0.9rem] ${i % 2 === 0 ? "bg-white" : "bg-paper-2"}`}>
                     {m}
                   </li>
                 ))}
@@ -94,7 +96,7 @@ export default async function ResearchPage() {
             </p>
             <ul className="mt-6 flex flex-wrap gap-2">
               {tools.map((t) => (
-                <li key={t} className="rounded-full border border-line px-3 py-1 text-[0.9rem]">
+                <li key={t} className="rounded-[4px] border border-line px-3 py-1 text-[0.9rem]">
                   {t}
                 </li>
               ))}

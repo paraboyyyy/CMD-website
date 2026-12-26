@@ -19,7 +19,7 @@ export default async function PublicationsPage({
   return (
     <>
       <PageHeader title="Publications">
-        <p className="measure mt-6 text-[var(--text-lead)] leading-relaxed text-muted">
+        <p className="measure mt-5 text-[1.15rem] leading-relaxed text-frost-muted">
           Papers from the group, newest first. A complete and always up-to-date list is on{" "}
           <a className="link" href={site.scholar}>
             Google Scholar
@@ -27,7 +27,7 @@ export default async function PublicationsPage({
           .
         </p>
       </PageHeader>
-      <section className="py-12 md:py-16">
+      <section className="pt-4 pb-16 md:pt-6">
         <div className="wrap">
           <PublicationList publications={publications} themes={themes} initialTheme={theme} />
         </div>

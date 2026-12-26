@@ -77,7 +77,16 @@ function mulberry32(seed: number) {
 
 const easeOut = (t: number) => 1 - Math.pow(1 - t, 3);
 
-export function LatticeCanvas({ className = "", radius = 5.2 }: { className?: string; radius?: number }) {
+export function LatticeCanvas({
+  className = "",
+  captionClassName = "",
+  radius = 5.2,
+}: {
+  className?: string;
+  /** For padding the caption back in when the figure runs past the page margin. */
+  captionClassName?: string;
+  radius?: number;
+}) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const state = useRef({
     yaw: 0.35,
@@ -290,7 +299,9 @@ export function LatticeCanvas({ className = "", radius = 5.2 }: { className?: st
         aria-label="Rotatable 3D model of a Janus monolayer: a plane of metal atoms between two planes of different elements. Drag or use arrow keys to rotate."
         className="h-full w-full cursor-grab touch-none active:cursor-grabbing"
       />
-      <figcaption className="pointer-events-none absolute inset-x-0 bottom-0 flex flex-wrap items-end justify-between gap-3 text-[0.82rem] text-frost-muted">
+      <figcaption
+        className={`pointer-events-none absolute inset-x-0 bottom-0 flex flex-wrap items-end justify-between gap-3 text-[0.82rem] text-frost-muted ${captionClassName}`}
+      >
         <span className="flex flex-wrap gap-x-4 gap-y-1">
           <Swatch color="#f0b254" label={flipped ? "Bottom face" : "Top face"} />
           <Swatch color="#dfe8ef" label="Metal plane" />
@@ -299,7 +310,7 @@ export function LatticeCanvas({ className = "", radius = 5.2 }: { className?: st
         <button
           type="button"
           onClick={toggleFlip}
-          className="pointer-events-auto rounded-full border border-white/25 px-3.5 py-1.5 text-frost transition-colors hover:bg-white/10"
+          className="pointer-events-auto rounded-[5px] border border-white/25 px-3.5 py-1.5 text-frost transition-colors hover:bg-white/10"
           aria-pressed={flipped}
         >
           Flip layer

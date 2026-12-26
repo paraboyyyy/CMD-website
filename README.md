@@ -52,9 +52,10 @@ Data lives in Supabase. Setup steps, in Indonesian, are in [SETUP-NEWS.md](SETUP
 
 ## Design notes
 
-- **Colours** (`src/app/globals.css`): ink `#142230` for simulation panels, cool paper `#F2F4F6` for reading.
-  The two accents always mean the same thing — cyan = valence/occupied, amber = conduction/unoccupied.
-- **Type**: Spectral (headings) and IBM Plex Sans (body), self-hosted via `@fontsource`, so no external font requests.
+- **Colours** (`src/app/globals.css`): the logo's navy — ink `#121A3F` for the hero, page headers and visuals, `#2D3B7E` as the brand colour — on a light paper `#F7F8FC`.
+  In the visuals, cyan and amber stand for opposite spins, faces or edges.
+- **Type**: Montserrat (headings, to match the logo) and IBM Plex Sans (body), self-hosted via `@fontsource`, so no external font requests.
+- **Pixel edge** (`public/pixel-edge.svg`, class `.pixel-edge`): dark sections break up into squares, as the C does in the logo.
 - Accessible: skip link, visible focus rings, keyboard-rotatable 3D model, labelled sliders, `prefers-reduced-motion` respected.
 
 ## Interactive components
@@ -62,7 +63,9 @@ Data lives in Supabase. Setup steps, in Indonesian, are in [SETUP-NEWS.md](SETUP
 - `src/components/LatticeCanvas.tsx` — dependency-free canvas renderer for a 1T-type Janus layer (drag, arrow keys, flip).
 - `src/components/BandExplorer.tsx` + `src/lib/haldane.ts` — Haldane tight-binding model along Γ–K–M–Γ.
   Gap computed over the full Brillouin zone; Chern number from the Dirac masses at K and K′.
-- `src/components/PeriodicTable.tsx`, `PublicationList.tsx`, `ThemeList.tsx`, `ContactForm.tsx`.
+- `src/components/ThemeVisual.tsx` — one animated picture per research theme, matched by theme id (spin texture, topological bands, graphene pore, perovskite tilts).
+  Themes added by admins get a pixel pattern until a scene is written for them.
+- `src/components/PeriodicTable.tsx`, `PublicationList.tsx`, `ContactForm.tsx`.
 
 ## Contact form
 

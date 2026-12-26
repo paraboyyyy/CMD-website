@@ -10,7 +10,8 @@ export function Header() {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
-  const darkTop = pathname === "/" || pathname === "/lab";
+  // Pages that open with a dark band; the header sits on it until the visitor scrolls.
+  const darkTop = ["/", "/lab", "/research", "/people", "/publications", "/news", "/join", "/login"].includes(pathname);
 
   useEffect(() => setOpen(false), [pathname]);
   useEffect(() => {
@@ -25,9 +26,7 @@ export function Header() {
   return (
     <header
       className={`fixed inset-x-0 top-0 z-50 transition-colors duration-300 ${
-        onDark
-          ? "on-dark bg-transparent text-frost"
-          : "border-b border-line/80 bg-paper/90 text-text backdrop-blur-md"
+        onDark ? "on-dark bg-transparent text-frost" : "border-b border-line/80 bg-paper/90 text-text backdrop-blur-md"
       }`}
     >
       <div className="wrap flex h-16 items-center justify-between gap-6">
@@ -47,15 +46,11 @@ export function Header() {
                   <Link
                     href={item.href}
                     aria-current={active ? "page" : undefined}
-                    className={`relative rounded-full px-3.5 py-2 text-[0.92rem] transition-colors ${
+                    className={`relative rounded-[5px] px-3.5 py-2 text-[0.92rem] transition-colors ${
                       active
-                        ? onDark
-                          ? "bg-white/10"
-                          : "bg-ink text-frost"
-                        : onDark
-                          ? "hover:bg-white/10"
-                          : "hover:bg-paper-2"
-                    }`}
+                        ? "font-medium after:absolute after:inset-x-3.5 after:bottom-0 after:h-[3px] after:bg-conduction-lt"
+                        : ""
+                    } ${onDark ? "hover:bg-white/10" : "hover:bg-paper-2"}`}
                   >
                     {item.label}
                   </Link>
@@ -73,7 +68,15 @@ export function Header() {
           onClick={() => setOpen((v) => !v)}
         >
           <span className="sr-only">{open ? "Close menu" : "Open menu"}</span>
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden>
+          <svg
+            width="24"
+            height="24"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="1.6"
+            aria-hidden
+          >
             {open ? <path d="M6 6l12 12M18 6L6 18" /> : <path d="M4 8h16M4 16h16" />}
           </svg>
         </button>

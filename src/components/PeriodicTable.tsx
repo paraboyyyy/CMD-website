@@ -37,7 +37,7 @@ export function PeriodicTable({ themes }: { themes: Theme[] }) {
             type="button"
             aria-pressed={active === t.id}
             onClick={() => setActive(t.id)}
-            className={`rounded-full border px-3.5 py-1.5 text-[0.88rem] transition-colors ${
+            className={`rounded-[5px] border px-3.5 py-1.5 text-[0.88rem] transition-colors ${
               active === t.id ? "border-ink bg-ink text-frost" : "border-line hover:border-ink"
             }`}
           >
@@ -61,9 +61,9 @@ export function PeriodicTable({ themes }: { themes: Theme[] }) {
                 onBlur={() => setHover(null)}
                 style={{ gridColumn: c.group, gridRow: c.period }}
                 aria-label={`${c.sym}${usage.has(c.sym) ? `, used in: ${usage.get(c.sym)!.join(", ")}` : ""}`}
-                className={`flex aspect-square items-center justify-center rounded-[4px] text-[0.8rem] transition-all duration-200 ${
+                className={`flex aspect-square items-center justify-center rounded-[3px] text-[0.8rem] transition-all duration-200 ${
                   on
-                    ? "bg-ink font-medium text-frost shadow-[inset_0_-3px_0_var(--color-conduction-lt)]"
+                    ? "bg-ink-3 font-medium text-frost"
                     : "bg-paper-2 text-muted/70"
                 } ${hover === c.sym ? "scale-110 ring-2 ring-conduction" : ""}`}
               >

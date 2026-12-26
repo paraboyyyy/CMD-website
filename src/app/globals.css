@@ -1,9 +1,6 @@
 @import "tailwindcss";
 
-@import "@fontsource/spectral/300.css";
-@import "@fontsource/spectral/400.css";
-@import "@fontsource/spectral/400-italic.css";
-@import "@fontsource/spectral/500.css";
+@import "@fontsource-variable/montserrat/wght.css";
 @import "@fontsource/ibm-plex-sans/400.css";
 @import "@fontsource/ibm-plex-sans/500.css";
 @import "@fontsource/ibm-plex-sans/600.css";
@@ -11,28 +8,28 @@
 
 /*
   Design tokens
-  - ink / ink-2: the "simulation panel" surfaces (hero, lab)
-  - paper: cool lab-notebook white for reading
-  - valence (cyan) and conduction (amber) are the only two accents and they
-    always mean the same thing: occupied vs. unoccupied states, low vs. high.
+  - ink: the deep navy of the logo, for the hero, page headers and visuals; ink-3 is the logo colour itself
+  - paper: the light reading surface
+  - valence is the link and accent blue on paper. In the visuals, cyan (valence-lt) and amber
+    (conduction-lt) stand for opposite spins, faces or edges.
 */
 @theme {
-  --color-ink: #142230;
-  --color-ink-2: #1c2f40;
-  --color-ink-3: #27405a;
-  --color-paper: #f2f4f6;
-  --color-paper-2: #e7ebef;
-  --color-line: #d3dae1;
-  --color-text: #18242e;
-  --color-muted: #566571;
-  --color-frost: #e4ecf2;
-  --color-frost-muted: #9fb2c2;
-  --color-valence: #1f7f96;
+  --color-ink: #121a3f;
+  --color-ink-2: #1a2555;
+  --color-ink-3: #2d3b7e;
+  --color-paper: #f7f8fc;
+  --color-paper-2: #eaedf7;
+  --color-line: #d3d8ea;
+  --color-text: #171c36;
+  --color-muted: #545c7d;
+  --color-frost: #e8ebf8;
+  --color-frost-muted: #aab3d6;
+  --color-valence: #33469f;
   --color-valence-lt: #62c3d8;
-  --color-conduction: #b8711c;
+  --color-conduction: #a45f12;
   --color-conduction-lt: #f0b254;
 
-  --font-display: "Spectral", Georgia, "Times New Roman", serif;
+  --font-display: "Montserrat Variable", "IBM Plex Sans", system-ui, sans-serif;
   --font-sans: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
   --font-mono: "IBM Plex Mono", ui-monospace, Menlo, monospace;
 
@@ -41,9 +38,9 @@
   --text-small: 0.875rem;
   --text-lead: 1.3rem;
   --text-h3: 1.6rem;
-  --text-h2: 2.4rem;
-  --text-h1: 3.6rem;
-  --text-hero: 4.6rem;
+  --text-h2: 2.3rem;
+  --text-h1: 3.5rem;
+  --text-hero: 4rem;
 }
 
 @layer base {
@@ -66,8 +63,8 @@
   h2,
   h3 {
     font-family: var(--font-display);
-    font-weight: 400;
-    letter-spacing: -0.01em;
+    font-weight: 650;
+    letter-spacing: -0.022em;
     line-height: 1.12;
     text-wrap: balance;
   }
@@ -116,12 +113,18 @@
   .link:hover {
     color: var(--color-conduction);
   }
+  .on-dark .link {
+    color: var(--color-valence-lt);
+  }
+  .on-dark .link:hover {
+    color: var(--color-conduction-lt);
+  }
   .btn {
     display: inline-flex;
     align-items: center;
     gap: 0.5rem;
     padding: 0.7rem 1.3rem;
-    border-radius: 999px;
+    border-radius: 5px;
     font-weight: 500;
     font-size: 0.95rem;
     transition:
@@ -148,6 +151,13 @@
   }
   .btn-ghost:hover {
     background: rgb(255 255 255 / 0.08);
+  }
+
+  /* Navy breaking up into squares, as in the logo. Sits under a dark section; colour comes from text-*. */
+  .pixel-edge {
+    height: 80px;
+    background: currentColor;
+    mask: url("/pixel-edge.svg") repeat-x center top;
   }
 
   /* Range input styled for the lab */

@@ -29,7 +29,7 @@ export default async function JoinPage() {
         intro="We welcome students from physics, chemistry, materials science and computer science. No prior simulation experience is required for master's projects; curiosity is."
       />
 
-      <section className="py-16 md:py-20">
+      <section className="pt-8 pb-16 md:pt-10 md:pb-20">
         <div className="wrap">
           <h2 className="text-[1.9rem] md:text-[2.2rem]">Open positions</h2>
           {positions.length === 0 ? (
@@ -79,7 +79,7 @@ export default async function JoinPage() {
           <ol className="space-y-6">
             {steps.map((s, i) => (
               <li key={s} className="grid grid-cols-[auto_1fr] gap-5">
-                <span className="flex h-9 w-9 items-center justify-center rounded-full bg-ink font-display text-frost">
+                <span className="flex h-9 w-9 items-center justify-center rounded-[4px] bg-ink-3 font-display font-semibold text-frost">
                   {i + 1}
                 </span>
                 <p className="pt-1 leading-relaxed">{s}</p>

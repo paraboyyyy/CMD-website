@@ -50,7 +50,7 @@ const ATOMS = [
 ];
 
 export function Logo({ className = "", dark = false }: { className?: string; dark?: boolean }) {
-  const color = dark ? "#e4ecf2" : "#2d3b7e";
+  const color = dark ? "#e8ebf8" : "#2d3b7e";
   return (
     <svg viewBox="72 61 813 251" className={className} fill={color} aria-hidden>
       <path d={LETTERS} />
