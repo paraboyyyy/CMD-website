@@ -1,19 +1,19 @@
 import Link from "next/link";
 import { nav, site } from "@/data/site";
-import { Logo } from "./Logo";
 
 export function Footer() {
   return (
     <footer className="on-dark mt-auto border-t border-white/10 bg-ink text-frost">
       <div className="wrap grid gap-12 py-16 md:grid-cols-[1.3fr_1fr_1fr]">
         <div>
-          <div className="flex items-center gap-3">
-            <Logo className="h-9 w-9" dark />
-            <p className="font-display text-xl leading-tight">
-              {site.name}
-              <span className="block text-base text-frost-muted">{site.tagline}</span>
-            </p>
-          </div>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src="/logo-light.svg"
+            alt={`${site.shortName}: ${site.name} ${site.tagline}`}
+            width={947}
+            height={433}
+            className="h-auto w-64"
+          />
           <p className="mt-6 max-w-sm text-[0.95rem] text-frost-muted">
             {site.affiliation}
             <br />

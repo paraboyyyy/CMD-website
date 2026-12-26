@@ -32,12 +32,9 @@ export function Header() {
     >
       <div className="wrap flex h-16 items-center justify-between gap-6">
         <Link href="/" className="flex items-center gap-3" aria-label={`${site.name} home`}>
-          <Logo className="h-8 w-8" dark={onDark} />
-          <span className="leading-tight">
-            <span className="block font-display text-[1.15rem]">{site.shortName}</span>
-            <span className={`hidden text-[0.72rem] sm:block ${onDark ? "text-frost-muted" : "text-muted"}`}>
-              {site.name}
-            </span>
+          <Logo className="h-8 w-auto" dark={onDark} />
+          <span className={`hidden text-[0.8rem] leading-tight sm:block ${onDark ? "text-frost-muted" : "text-muted"}`}>
+            {site.name}
           </span>
         </Link>
 
