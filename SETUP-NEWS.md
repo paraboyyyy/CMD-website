@@ -120,3 +120,5 @@ where id = (select id from auth.users where email = 'adhib@ugm.ac.id');
 - **Gambar** disimpan di Supabase Storage (bucket `news-images`), maksimal 5 MB per gambar, format JPG, PNG, WebP atau GIF. Gambar lama otomatis dihapus kalau diganti atau beritanya dihapus.
 - **Berita contoh** di `src/data/news.ts` tidak dipakai lagi setelah Supabase tersambung. Berita lama yang ingin dipertahankan bisa ditulis ulang lewat `/admin`.
 - Setelah admin menyetujui berita, halaman News dan beranda langsung diperbarui.
+- **Database ter-pause.** Paket gratis Supabase menghentikan project yang sekitar seminggu tidak ada aktivitas. Tandanya: login gagal, halaman News kosong, dan halaman People hanya menampilkan Pak Adhib. Buka project di dashboard Supabase, lalu klik **Restore project**. Datanya tidak hilang.
+- **Pengecekan rutin.** GitHub (`.github/workflows/database-check.yml`) membaca database tiap Senin, Rabu dan Jumat supaya project tetap aktif. Kalau gagal, GitHub mengirim email. Jadwal ini dimatikan otomatis oleh GitHub kalau repo tidak ada perubahan selama 60 hari; hidupkan lagi di tab **Actions → Database check → Enable workflow**.
